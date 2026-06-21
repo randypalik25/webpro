@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebPro Studio | Jasa Pembuatan Website Profesional</title>
+
+  <style>
+    :root {
+      --dark: #0f172a;
+      --blue: #2563eb;
+      --cyan: #38bdf8;
+      --light: #f8fafc;
+      --text: #334155;
+      --white: #ffffff;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      color: var(--white);
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    nav a {
+      color: #e2e8f0;
+      margin-left: 26px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-btn {
+      background: var(--cyan);
+      color: var(--dark) !important;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 64, 175, 0.92)),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      padding: 110px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: #bae6fd;
+      padding: 8px 16px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      font-size: 54px;
+      line-height: 1.12;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--cyan);
+    }
+
+    .hero p {
+      font-size: 19px;
+      color: #e2e8f0;
+      margin-bottom: 32px;
+      max-width: 640px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 800;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--dark);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.35);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.96);
+      color: var(--dark);
+      padding: 34px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .check {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .check span {
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 35px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.09);
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .stat strong {
+      font-size: 26px;
+      color: var(--cyan);
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 50px;
+    }
+
+    .section-title h2 {
+      color: var(--dark);
+      font-size: 38px;
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      font-size: 17px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 32px;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .icon {
+      width: 56px;
+      height: 56px;
+      background: #dbeafe;
+      color: var(--blue);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      color: var(--dark);
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .process {
+      background: var(--white);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .step {
+      background: var(--light);
+      padding: 28px;
+      border-radius: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .step-number {
+      width: 42px;
+      height: 42px;
+      background: var(--blue);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .pricing {
+      background: #eff6ff;
+    }
+
+    .price {
+      font-size: 34px;
+      color: var(--dark);
+      font-weight: 900;
+      margin: 16px 0;
+    }
+
+    .price small {
+      font-size: 15px;
+      color: #64748b;
+    }
+
+    ul {
+      list-style: none;
+      margin: 22px 0;
+    }
+
+    ul li {
+      margin-bottom: 12px;
+    }
+
+    ul li::before {
+      content: "✓";
+      color: var(--blue);
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    .popular {
+      border: 2px solid var(--blue);
+      position: relative;
+    }
+
+    .popular::before {
+      content: "Paling Laris";
+      position: absolute;
+      top: -15px;
+      right: 24px;
+      background: var(--blue);
+      color: var(--white);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .portfolio-item {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .portfolio-img {
+      height: 190px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 42px;
+      font-weight: 900;
+    }
+
+    .portfolio-content {
+      padding: 24px;
+    }
+
+    .testimonials {
+      background: var(--white);
+    }
+
+    .quote {
+      font-style: italic;
+      color: #475569;
+    }
+
+    .contact {
+      background: linear-gradient(135deg, var(--dark), #1e3a8a);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 40px;
+      margin-bottom: 16px;
+    }
+
+    .contact p {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      color: #e2e8f0;
+      font-size: 18px;
+    }
+
+    footer {
+      background: #020617;
+      color: #cbd5e1;
+      padding: 28px 0;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .cards,
+      .steps,
+      .portfolio {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo">WebPro<span>Studio</span></div>
+
+      <nav>
+        <a href="#layanan">Layanan</a>
+        <a href="#proses">Proses</a>
+        <a href="#harga">Harga</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#kontak" class="nav-btn">Konsultasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">Jasa Website Profesional untuk Bisnis & Organisasi</div>
+
+        <h1>Bangun Website Modern yang Membuat Bisnis Anda <span>Terlihat Profesional</span></h1>
+
+        <p>
+          Kami membantu UMKM, perusahaan, gereja, komunitas, dan personal brand
+          memiliki website yang menarik, cepat, responsive, dan siap digunakan
+          untuk promosi online.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20konsultasi%20pembuatan%20website" class="btn btn-primary">
+            Konsultasi Gratis
+          </a>
+          <a href="#portfolio" class="btn btn-outline">Lihat Portfolio</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>50+</strong>
+            <p>Project Website</p>
+          </div>
+          <div class="stat">
+            <strong>7 Hari</strong>
+            <p>Estimasi Pengerjaan</p>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <p>Mobile Friendly</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Yang Anda Dapatkan</h3>
+
+        <div class="check"><span>✓</span> Desain elegan dan profesional</div>
+        <div class="check"><span>✓</span> Tampilan responsive di HP dan laptop</div>
+        <div class="check"><span>✓</span> Tombol WhatsApp langsung</div>
+        <div class="check"><span>✓</span> Optimasi SEO dasar</div>
+        <div class="check"><span>✓</span> Bantuan upload ke hosting</div>
+        <div class="check"><span>✓</span> Revisi sesuai paket</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan">
+    <div class="container">
+      <div class="section-title">
+        <h2>Layanan Pembuatan Website</h2>
+        <p>Kami menyediakan berbagai jenis website sesuai kebutuhan promosi dan bisnis Anda.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="icon">🌐</div>
+          <h3>Landing Page</h3>
+          <p>Website satu halaman untuk promosi produk, jasa, event, atau kampanye digital.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🏢</div>
+          <h3>Company Profile</h3>
+          <p>Website profesional untuk memperkenalkan bisnis, organisasi, gereja, atau komunitas.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🛒</div>
+          <h3>Website Bisnis</h3>
+          <p>Website untuk UMKM, toko online sederhana, katalog produk, dan layanan jasa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="proses">
+    <div class="container">
+      <div class="section-title">
+        <h2>Proses Kerja</h2>
+        <p>Proses pembuatan website dibuat sederhana, jelas, dan mudah dipahami.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Konsultasi</h3>
+          <p>Kami mendengar kebutuhan website, tujuan bisnis, dan referensi desain Anda.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Desain</h3>
+          <p>Kami membuat tampilan website yang sesuai dengan brand dan target pelanggan.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Pengerjaan</h3>
+          <p>Website mulai dibuat menggunakan struktur yang rapi dan responsive.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Online</h3>
+          <p>Website diupload ke hosting dan siap digunakan untuk promosi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="harga">
+    <div class="container">
+      <div class="section-title">
+        <h2>Paket Harga Website</h2>
+        <p>Pilih paket yang paling sesuai dengan kebutuhan Anda.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Basic</h3>
+          <p>Untuk promosi sederhana.</p>
+          <div class="price">Rp500rb <small>/ mulai</small></div>
+          <ul>
+            <li>1 halaman landing page</li>
+            <li>Desain responsive</li>
+            <li>Tombol WhatsApp</li>
+            <li>Revisi 1x</li>
+            <li>Estimasi 3-5 hari</li>
+          </ul>
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20Paket%20Basic" class="btn btn-primary">Pilih Paket</a>
+        </div>
+
+        <div class="card popular">
+          <h3>Professional</h3>
+          <p>Untuk bisnis dan organisasi.</p>
+          <div class="price">Rp1,5jt <small>/ mulai</small></div>
+          <ul>
+            <li>3-5 halaman website</li>
+            <li>Desain profesional</li>
+            <li>Form kontak</li>
+            <li>SEO dasar</li>
+            <li>Revisi 3x</li>
+          </ul>
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20Paket%20Professional" class="btn btn-primary">Pilih Paket</a>
+        </div>
+
+        <div class="card">
+          <h3>Premium</h3>
+          <p>Untuk kebutuhan custom.</p>
+          <div class="price">Rp3jt+ <small>/ mulai</small></div>
+          <ul>
+            <li>Website custom</li>
+            <li>Fitur sesuai kebutuhan</li>
+            <li>Integrasi WhatsApp</li>
+            <li>Bantuan upload hosting</li>
+            <li>Support awal</li>
+          </ul>
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20Paket%20Premium" class="btn btn-primary">Pilih Paket</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contoh Portfolio</h2>
+        <p>Beberapa jenis website yang bisa kami buat untuk kebutuhan Anda.</p>
+      </div>
+
+      <div class="portfolio">
+        <div class="portfolio-item">
+          <div class="portfolio-img">UMKM</div>
+          <div class="portfolio-content">
+            <h3>Website UMKM</h3>
+            <p>Untuk promosi produk, katalog, dan kontak WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <div class="portfolio-img">ORG</div>
+          <div class="portfolio-content">
+            <h3>Website Organisasi</h3>
+            <p>Cocok untuk gereja, komunitas, yayasan, dan lembaga.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <div class="portfolio-img">JASA</div>
+          <div class="portfolio-content">
+            <h3>Website Jasa</h3>
+            <p>Untuk kontraktor, konsultan, bengkel, kursus, dan layanan profesional.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-title">
+        <h2>Apa Kata Klien?</h2>
+        <p>Website yang baik membantu usaha terlihat lebih terpercaya.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <p class="quote">“Tampilan websitenya rapi, profesional, dan mudah dibuka dari HP.”</p>
+          <br>
+          <strong>- Pemilik UMKM</strong>
+        </div>
+
+        <div class="card">
+          <p class="quote">“Sangat membantu untuk memperkenalkan organisasi kami secara online.”</p>
+          <br>
+          <strong>- Pengurus Organisasi</strong>
+        </div>
+
+        <div class="card">
+          <p class="quote">“Prosesnya jelas, komunikasi mudah, dan hasilnya sesuai kebutuhan.”</p>
+          <br>
+          <strong>- Klien Website Jasa</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontak">
+    <div class="container">
+      <h2>Siap Membuat Website Profesional?</h2>
+      <p>
+        Konsultasikan kebutuhan website Anda hari ini. Kami bantu mulai dari konsep,
+        desain, sampai website siap online.
+      </p>
+
+      <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20membuat%20website.%20Boleh%20konsultasi?" class="btn btn-primary">
+        Hubungi via WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 WebPro Studio. Jasa Pembuatan Website Profesional.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
